@@ -9,6 +9,8 @@ def validate(text):
         raise ValueError('must end with period')
     if not (1 <= len(text) <= 199):
         raise ValueError('must be 1..199 chars')
+    if text != text.strip():
+        raise ValueError('must have no leading or trailing whitespace')
     return True
 
 def main():
